@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizWiz - Test Your Knowledge</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">🧠 QuizWiz</h1>
+            <p class="subtitle">Test your knowledge across multiple categories</p>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 30px; font-size: 1.8rem; color: #333;">Choose a Category</h2>
+                
+                <div class="difficulty-selector">
+                    <h3 style="margin-bottom: 15px; color: #667eea;">Select Difficulty</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+
+                <div class="category-grid">
+                    <button class="category-card" data-category="general">
+                        <span class="category-icon">🌍</span>
+                        <div class="category-name">General Knowledge</div>
+                        <div class="category-description">Mixed topics</div>
+                    </button>
+                    <button class="category-card" data-category="science">
+                        <span class="category-icon">🔬</span>
+                        <div class="category-name">Science</div>
+                        <div class="category-description">Physics, Chemistry, Biology</div>
+                    </button>
+                    <button class="category-card" data-category="history">
+                        <span class="category-icon">🏛️</span>
+                        <div class="category-name">History</div>
+                        <div class="category-description">World events & dates</div>
+                    </button>
+                    <button class="category-card" data-category="geography">
+                        <span class="category-icon">🗺️</span>
+                        <div class="category-name">Geography</div>
+                        <div class="category-description">Countries & capitals</div>
+                    </button>
+                    <button class="category-card" data-category="sports">
+                        <span class="category-icon">⚽</span>
+                        <div class="category-name">Sports</div>
+                        <div class="category-description">Games & athletes</div>
+                    </button>
+                    <button class="category-card" data-category="technology">
+                        <span class="category-icon">💻</span>
+                        <div class="category-name">Technology</div>
+                        <div class="category-description">Computing & innovation</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="card">
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <span id="questionNumber">Question 1 of 10</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-info">
+                        <div class="score-display">Score: <span id="currentScore">0</span></div>
+                        <div class="timer" id="timer">30s</div>
+                    </div>
+                </div>
+
+                <div class="question" id="question">Loading question...</div>
+                
+                <div class="options" id="options">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+
+                <div class="quiz-controls">
+                    <button class="btn btn-secondary" onclick="quitQuiz()">
+                        ❌ Quit Quiz
+                    </button>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                        Next Question ➡️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="card">
+                <div class="results">
+                    <h2 style="margin-bottom: 30px; font-size: 2rem; color: #333;">Quiz Complete!</h2>
+                    
+                    <div class="score-circle">
+                        <div class="score-inner">
+                            <div class="final-score" id="finalScore">0/10</div>
+                            <div class="score-label">Score</div>
+                        </div>
+                    </div>
+
+                    <div class="performance-message" id="performanceMessage">Great job!</div>
+
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="correctAnswers">0</div>
+                            <div class="stat-label">Correct</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="wrongAnswers">0</div>
+                            <div class="stat-label">Wrong</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="finalPercentage">0%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn" onclick="restartQuiz()">
+                            🔄 Try Again
+                        </button>
+                        <button class="btn btn-secondary" onclick="goHome()">
+                            🏠 Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
